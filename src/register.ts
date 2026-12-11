@@ -1,5 +1,11 @@
 import "./footer";
 
+// Wake up the backend as soon as the page loads (fire-and-forget)
+const backendUrl = import.meta.env.VITE_BACKEND_URL;
+if (backendUrl) {
+  fetch(`${backendUrl}/health`).catch(() => {});
+}
+
 const form = document.getElementById("register-form") as HTMLFormElement;
 const message = document.getElementById("form-message") as HTMLParagraphElement;
 
@@ -163,7 +169,6 @@ form.addEventListener("submit", async (e) => {
   const submitBtn = form.querySelector("button[type='submit']") as HTMLButtonElement;
   submitBtn.disabled = true;
 
-  const backendUrl = import.meta.env.VITE_BACKEND_URL;
   if (!backendUrl) {
     showMessage("Registration is currently unavailable. Please try again later.", "error");
     submitBtn.disabled = false;
@@ -171,7 +176,7 @@ form.addEventListener("submit", async (e) => {
   }
 
   try {
-    const res = await fetch(`${backendUrl}/registrations`, {
+    const res = await fetch(`${backendUrl}/api/registrations`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -184,14 +189,21 @@ form.addEventListener("submit", async (e) => {
       const successDiv = document.createElement("div");
       successDiv.className = "success-screen";
 
+      const appUrl = import.meta.env.VITE_APP_URL;
+      const redirectUrl = appUrl
+        ? `${appUrl.replace(/\/+$/, "")}/login?email=${encodeURIComponent(email)}`
+        : "/";
+      const destination = appUrl ? "login" : "home";
+
       let seconds = 10;
       successDiv.innerHTML = `
         <div class="success-icon">&#10003;</div>
         <h2>Registration Successful!</h2>
         <p>Thank you for registering. Your form has been successfully submitted.</p>
-        <p class="countdown">Redirecting to home in <span id="countdown-timer">${seconds}</span> seconds...</p>
-        <a href="/" class="join-btn home-btn">Go to Home</a>
+        <p class="countdown">Redirecting to ${destination} in <span id="countdown-timer">${seconds}</span> seconds...</p>
+        <a class="join-btn home-btn">${appUrl ? "Go to Login" : "Go to Home"}</a>
       `;
+      successDiv.querySelector<HTMLAnchorElement>(".home-btn")!.href = redirectUrl;
       form.parentElement!.insertBefore(successDiv, form);
 
       const timerSpan = document.getElementById("countdown-timer")!;
@@ -200,7 +212,7 @@ form.addEventListener("submit", async (e) => {
         timerSpan.textContent = String(seconds);
         if (seconds <= 0) {
           clearInterval(interval);
-          window.location.href = "/";
+          window.location.href = redirectUrl;
         }
       }, 1000);
 
