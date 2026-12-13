@@ -54,6 +54,23 @@ document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) =>
   counterObserver.observe(el)
 );
 
+// ── Range bar fill animation ────────────────────────────────────
+const rangeFill = document.querySelector(".range-fill");
+if (rangeFill) {
+  const rangeObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          rangeFill.classList.add("animated");
+          rangeObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.5 }
+  );
+  rangeObserver.observe(rangeFill);
+}
+
 // ── Sticky header scroll state ──────────────────────────────────
 const header = document.getElementById("site-header");
 if (header) {

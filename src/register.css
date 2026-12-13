@@ -1,192 +1,136 @@
-/* ================================================================
-   Register page – builds on tokens from style.css
-   ================================================================ */
-
-/* ---- Background: soft glow + dot grid ---- */
+/* ---- Background glow (register page) ---- */
 .bg-glow {
   position: fixed;
-  inset: 0 0 auto 0;
-  height: 720px;
-  background:
-    radial-gradient(ellipse 40% 55% at 30% 0%, rgba(191, 219, 254, 0.6), transparent 70%),
-    radial-gradient(ellipse 40% 55% at 75% 0%, rgba(96, 165, 250, 0.22), transparent 70%);
+  top: -40%;
+  left: 50%;
+  translate: -50% 0;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(
+    circle,
+    rgba(59, 130, 246, 0.08) 0%,
+    rgba(59, 130, 246, 0.02) 40%,
+    transparent 70%
+  );
   pointer-events: none;
   z-index: 0;
 }
 
-.bg-glow::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: var(--grid-lines);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 45% 55% at 50% 0%, #000, transparent 75%);
-  mask-image: radial-gradient(ellipse 45% 55% at 50% 0%, #000, transparent 75%);
-}
-
-/* ---- Page layout ---- */
+/* ---- Register page base (previously from global style.css) ---- */
 .register-main {
-  position: relative;
-  z-index: 1;
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: clamp(3rem, 7vw, 5rem) 1.25rem 4rem;
+  padding: 2rem;
+  justify-content: flex-start;
+  padding-top: 4rem;
 }
 
 .register-main .brand {
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.75rem;
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-primary);
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  background: var(--color-primary-soft);
-  border: 1px solid var(--color-primary-border);
-  margin-bottom: 1.25rem;
-}
-
-.register-main h1 {
-  font-size: clamp(2.5rem, 6vw, 3.6rem);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.045em;
-  color: var(--color-heading);
-  margin-bottom: 1rem;
-}
-
-.register-main .subtitle {
-  max-width: 440px;
-  font-size: 1.1rem;
-  line-height: 1.6;
-  color: var(--color-text-muted);
+  color: var(--color-primary-light);
   margin-bottom: 1.5rem;
 }
 
+.register-main h1 {
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #fff 30%, var(--color-primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.register-main .subtitle {
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+  margin-bottom: 2.5rem;
+}
+
 .register-main + footer {
-  position: relative;
-  z-index: 1;
   text-align: center;
-  padding: 1.75rem 2rem;
+  padding: 1.5rem 2rem;
   border-top: 1px solid var(--color-border);
-  color: var(--color-text-dim);
+  color: var(--color-text-muted);
   font-size: 0.85rem;
+}
+
+/* ---- Join / submit button ---- */
+.join-btn {
+  display: inline-block;
+  padding: 1rem 3rem;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-family: var(--font);
+  text-decoration: none;
+  border-radius: 0.5rem;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.join-btn:hover {
+  background: var(--color-primary-light);
+}
+
+.join-btn:active {
+  transform: scale(0.97);
 }
 
 /* ---- Entrance animation ---- */
 .register-main {
   opacity: 0;
-  animation: fade-up 0.7s var(--ease-out) 0.05s forwards;
+  animation: fade-up 0.7s ease-out 0.1s forwards;
 }
 
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .register-main,
-  .success-screen {
-    opacity: 1;
-    animation: none;
-  }
-}
-
 .back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.4rem 0.9rem;
-  color: var(--color-text-muted);
+  color: var(--color-primary-light);
   text-decoration: none;
-  font-size: 0.875rem;
-  font-weight: 500;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  box-shadow: var(--shadow-xs);
-  transition: color 0.2s, border-color 0.2s;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  transition: opacity 0.2s;
 }
 
 .back-link:hover {
-  color: var(--color-heading);
-  border-color: var(--color-border-strong);
+  opacity: 0.8;
 }
 
-/* ---- Join / submit button ---- */
-.join-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.95rem 2.25rem;
-  background: var(--color-primary);
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 600;
-  font-family: var(--font);
-  text-decoration: none;
-  border-radius: 12px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(15, 23, 42, 0.1),
-    0 10px 24px -10px rgba(37, 99, 235, 0.65);
-  transition: background-color 0.2s, transform 0.15s var(--ease-out), opacity 0.2s;
-}
-
-.join-btn:hover {
-  background: var(--color-primary-hover);
-}
-
-.join-btn:active {
-  transform: scale(0.98);
-}
-
-/* ---- Form card ---- */
-#register-form,
-.success-screen {
+#register-form {
   width: 100%;
-  max-width: 600px;
+  max-width: 520px;
   text-align: left;
-  margin-top: 2.25rem;
-  padding: clamp(1.5rem, 5vw, 2.5rem);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 24px;
-  box-shadow: var(--shadow-md);
+  margin-top: 1.5rem;
 }
 
 /* ---- Form groups ---- */
 .form-group {
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.5rem;
 }
 
-.form-group > label:not(.check-label):not(.radio-label),
+.form-group label,
 .form-group legend {
   display: block;
-  font-size: 0.925rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  margin-bottom: 0.5rem;
-  color: var(--color-heading);
-}
-
-/* Float takes the legend out of the fieldset border so it flows like a normal heading */
-.form-group legend {
-  float: left;
-  width: 100%;
-  margin-bottom: 0.75rem;
-}
-
-fieldset.form-group > :not(legend) {
-  clear: both;
+  margin-bottom: 0.4rem;
+  color: var(--color-text);
 }
 
 fieldset.form-group {
   border: none;
-  border-top: 1px solid var(--color-border);
-  padding: 1.75rem 0 0;
-  min-width: 0;
+  padding: 0;
 }
 
 .required {
@@ -201,30 +145,15 @@ input[type="tel"],
 select,
 textarea {
   width: 100%;
-  padding: 0.75rem 0.95rem;
+  padding: 0.65rem 0.85rem;
   font-size: 1rem;
   font-family: var(--font);
   color: var(--color-text);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-strong);
-  border-radius: 10px;
-  box-shadow: var(--shadow-xs);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border);
+  border-radius: 0.4rem;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: var(--color-text-dim);
-}
-
-input[type="text"]:hover,
-input[type="email"]:hover,
-input[type="number"]:hover,
-input[type="tel"]:hover,
-select:hover,
-textarea:hover {
-  border-color: #94a3b8;
+  transition: border-color 0.2s;
 }
 
 input[type="text"]:focus,
@@ -234,163 +163,129 @@ input[type="tel"]:focus,
 select:focus,
 textarea:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
-}
-
-select {
-  appearance: none;
-  -webkit-appearance: none;
-  padding-right: 2.5rem;
-  cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M6 8l4 4 4-4' stroke='%2364748b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.75rem center;
-  background-size: 1.1rem;
 }
 
 textarea {
   resize: vertical;
-  min-height: 7rem;
 }
 
-/* ---- Checkbox & radio chips ---- */
-.form-group .check-label,
-.form-group .radio-label {
-  display: inline-flex;
+/* ---- Checkboxes & radios ---- */
+.check-label,
+.radio-label {
+  display: flex;
   align-items: center;
-  gap: 0.55rem;
-  margin: 0 0.4rem 0.5rem 0;
-  padding: 0.5rem 0.95rem 0.5rem 0.75rem;
-  font-size: 0.925rem;
-  font-weight: 500;
-  color: var(--color-heading);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-strong);
-  border-radius: 999px;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  padding: 0.3rem 0;
   cursor: pointer;
-  user-select: none;
-  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+  color: var(--color-text-muted);
 }
 
-.form-group .check-label:hover,
-.form-group .radio-label:hover {
-  border-color: #94a3b8;
-}
-
-.form-group .check-label:has(input:checked),
-.form-group .radio-label:has(input:checked) {
-  border-color: var(--color-primary);
-  background: var(--color-primary-soft);
-  color: var(--color-primary-hover);
-}
-
-.form-group .check-label:has(input:focus-visible),
-.form-group .radio-label:has(input:focus-visible) {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+.check-label:hover,
+.radio-label:hover {
+  color: var(--color-text);
 }
 
 input[type="checkbox"],
 input[type="radio"] {
   accent-color: var(--color-primary);
-  width: 1rem;
-  height: 1rem;
-  margin: 0;
+  width: 1.1rem;
+  height: 1.1rem;
   cursor: pointer;
 }
 
 /* ---- Phone input group ---- */
 .phone-input-group {
   display: flex;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-strong);
-  border-radius: 10px;
-  box-shadow: var(--shadow-xs);
+  gap: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 0.4rem;
   overflow: hidden;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.phone-input-group:hover {
-  border-color: #94a3b8;
+  transition: border-color 0.2s;
 }
 
 .phone-input-group:focus-within {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
 }
 
-.phone-input-group .country-code-select {
-  width: auto;
-  min-width: 112px;
-  border: none;
-  border-right: 1px solid var(--color-border);
-  border-radius: 0;
-  background-color: var(--color-bg);
+.country-code-select {
+  width: auto !important;
+  min-width: 110px;
+  border: none !important;
+  border-right: 1px solid var(--color-border) !important;
+  border-radius: 0 !important;
+  background: rgba(255, 255, 255, 0.08);
   font-size: 0.95rem;
-  box-shadow: none;
+  padding: 0.65rem 0.6rem;
+  cursor: pointer;
 }
 
-.phone-input-group .country-code-select:focus {
-  box-shadow: none;
+.country-code-select:focus {
+  border-color: transparent !important;
+  outline: none;
 }
 
 .phone-input-group input[type="tel"] {
   flex: 1;
-  min-width: 0;
   border: none;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.65rem 0.85rem;
+  font-size: 1rem;
+  font-family: var(--font);
+  color: var(--color-text);
+  outline: none;
+  min-width: 0;
 }
 
 /* ---- Donation cards ---- */
+.donation-section legend {
+  margin-bottom: 0.6rem;
+}
+
 .currency-row {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .currency-row label {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0 !important;
   white-space: nowrap;
 }
 
 .currency-select {
-  width: auto;
-  min-width: 104px;
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
-  font-size: 0.95rem;
+  width: auto !important;
+  min-width: 100px;
 }
 
 .donation-cards {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0.625rem;
+  gap: 0.6rem;
   margin-bottom: 0.75rem;
 }
 
 .donation-card {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 68px;
-  padding: 1rem 0.5rem;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 14px;
-  background: var(--color-surface);
-  box-shadow: var(--shadow-xs);
+  padding: 1.1rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.04);
   cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.1s;
   text-align: center;
-  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s, transform 0.15s var(--ease-out);
 }
 
 .donation-card:hover {
-  border-color: #94a3b8;
+  border-color: var(--color-primary);
+  background: rgba(59, 130, 246, 0.06);
 }
 
 .donation-card:active {
@@ -404,63 +299,52 @@ input[type="radio"] {
   height: 0;
 }
 
+.donation-card input[type="radio"]:checked ~ .card-amount {
+  color: #fff;
+}
+
 .donation-card:has(input:checked) {
   border-color: var(--color-primary);
-  background: var(--color-primary-soft);
+  background: rgba(59, 130, 246, 0.15);
   box-shadow: 0 0 0 1px var(--color-primary);
 }
 
-.donation-card:has(input:focus-visible) {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-}
-
 .card-amount {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-heading);
+  color: var(--color-text-muted);
   transition: color 0.2s;
-}
-
-.donation-card input[type="radio"]:checked ~ .card-amount {
-  color: var(--color-primary-hover);
 }
 
 .card-badge {
   position: absolute;
-  top: -0.6rem;
+  top: -0.55rem;
   left: 50%;
   transform: translateX(-50%);
-  background: var(--color-navy);
+  background: var(--color-primary);
   color: #fff;
-  font-size: 0.62rem;
-  font-weight: 700;
-  padding: 0.18rem 0.55rem;
-  border-radius: 999px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 1rem;
+  letter-spacing: 0.03em;
   white-space: nowrap;
 }
 
 @media (max-width: 480px) {
   .donation-cards {
     grid-template-columns: repeat(2, 1fr);
-    row-gap: 1rem;
   }
 }
 
 /* ---- "Other" text input ---- */
 .other-input {
-  display: block;
-  margin-top: 0.5rem;
-  max-width: 300px;
+  margin-top: 0.4rem;
+  max-width: 280px;
 }
 
 .other-input:disabled {
   opacity: 0.4;
-  cursor: not-allowed;
 }
 
 /* ---- Submit button ---- */
@@ -468,7 +352,8 @@ input[type="radio"] {
   width: 100%;
   border: none;
   cursor: pointer;
-  margin-top: 0.25rem;
+  margin-top: 0.5rem;
+  font-family: var(--font);
 }
 
 .submit-btn:disabled {
@@ -481,47 +366,44 @@ input[type="radio"] {
   text-align: center;
   margin-top: 1rem;
   font-size: 0.95rem;
-  padding: 0.8rem 1rem;
-  border-radius: 10px;
+  padding: 0.75rem;
+  border-radius: 0.4rem;
 }
 
 .form-message.success {
-  color: #047857;
-  background: #ecfdf5;
-  border: 1px solid #a7f3d0;
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.1);
 }
 
 .form-message.error {
-  color: #b91c1c;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.1);
 }
 
 /* ---- Success screen ---- */
 .success-screen {
   text-align: center;
-  animation: fadeIn 0.5s var(--ease-out);
+  max-width: 520px;
+  width: 100%;
+  margin-top: 1.5rem;
+  animation: fadeIn 0.4s ease;
 }
 
 .success-icon {
   width: 4rem;
   height: 4rem;
-  margin: 0 auto 1.5rem;
+  margin: 0 auto 1.25rem;
   border-radius: 50%;
-  background: #ecfdf5;
-  border: 1px solid #a7f3d0;
-  color: #059669;
-  font-size: 1.85rem;
-  line-height: calc(4rem - 2px);
+  background: rgba(52, 211, 153, 0.15);
+  color: #34d399;
+  font-size: 2rem;
+  line-height: 4rem;
   text-align: center;
 }
 
 .success-screen h2 {
-  font-size: 1.75rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--color-heading);
-  margin-bottom: 0.75rem;
+  color: #34d399;
+  margin-bottom: 0.5rem;
 }
 
 .success-screen p {
@@ -531,12 +413,14 @@ input[type="radio"] {
 
 .countdown {
   font-size: 0.9rem;
-  color: var(--color-text-dim) !important;
-  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
 }
 
 .home-btn {
+  display: inline-block;
   margin-top: 1rem;
+  text-decoration: none;
+  text-align: center;
 }
 
 @keyframes fadeIn {
